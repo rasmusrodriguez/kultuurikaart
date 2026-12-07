@@ -46,11 +46,12 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .seg button{border:2px solid var(--ink);background:none;border-radius:999px;padding:6px 18px;font-stretch:75%;font-weight:700;font-size:17px;text-transform:uppercase}
 .seg button.on{background:var(--y);border-color:var(--y);color:var(--k)}
 .count{margin-left:auto;font-stretch:75%;font-weight:700;font-size:17px;text-transform:uppercase}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:8px max(2vw,14px) 12px;scrollbar-width:thin;border-bottom:2px solid var(--ink)}
+.chips{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:8px max(2vw,14px) 12px;scrollbar-width:thin;border-bottom:2px solid var(--ink)}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:none;font-stretch:75%;font-weight:700;font-size:16px;text-transform:uppercase;white-space:nowrap}
 .chip .sh{width:15px;height:15px}
 .chip.on{background:var(--y);border-color:var(--y);color:var(--k)}
-.sep{flex:none;width:2px;background:var(--ink);margin:6px 4px}
+.sep,.vsep{flex:none;width:2px;align-self:stretch;background:var(--ink);margin:4px 14px}
+.vsep{margin:4px 8px}
 
 main{position:relative;overflow:hidden;display:grid}
 main.v-map{grid-template-columns:minmax(0,430px) minmax(0,1fr)}
@@ -164,6 +165,7 @@ main.v-grid .day{grid-column:1/-1;margin:8px 0 -6px}
   .bname span{font-size:24px}.logo .sh{width:16px;height:16px}
   .bar .count{display:none}
   .seg button{padding:5px 13px;font-size:16px}
+  .sep{margin:4px 10px}
   main.v-map{grid-template-columns:1fr}
   main.v-map .listpane{position:absolute;left:0;right:0;bottom:0;height:40%;z-index:5;border-radius:20px 20px 0 0;border:2px solid var(--ink);border-bottom:0;transition:height .25s}
   main.v-map.exp .listpane{height:88%}
@@ -185,6 +187,7 @@ body.kiosk .bname span{font-size:38px}body.kiosk .bname b{font-size:18px}body.ki
 body.kiosk .search{height:58px;max-width:640px}
 body.kiosk .seg button{padding:10px 28px;font-size:22px}
 body.kiosk .chip{height:52px;padding:0 22px;font-size:20px}
+body.kiosk .sep{margin:6px 22px}body.kiosk .vsep{margin:6px 14px}
 body.kiosk .chip .sh{width:19px;height:19px}
 body.kiosk .lang button{height:54px;padding:0 20px;font-size:20px}
 body.kiosk main.v-map{grid-template-columns:minmax(0,540px) minmax(0,1fr)}
