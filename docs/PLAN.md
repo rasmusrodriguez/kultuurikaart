@@ -76,8 +76,13 @@ Editors  →│  Admin panel (Payload CMS): roles, org-scoped editing, media, mo
 | **Websites** | 1) schema.org `Event` JSON-LD if the page has it, 2) iCal/RSS if found, 3) LLM extraction from the page HTML as a fallback | ✅ / ⚠️ Works well for most; LLM extraction needs review at first. |
 | **Piletilevi** | No open public API. Ask for a partner/affiliate feed, otherwise read their public event pages per organiser | ⚠️ Needs a conversation with Piletilevi. |
 | **Sviby** | Check whether they offer an API or feed; otherwise treat as a website | ❓ Investigate in phase 0. |
-| **Facebook events** | Meta no longer lets apps read public page events freely. Each org must **connect its own page via Facebook login** in its editor page, and our app needs Meta app review. Scraping Facebook breaks its terms and breaks often. | ⚠️ Biggest risk. Fallback: the org pastes an event link and we prefill the form, or they use another source. |
+| **Facebook events** | No official way to read another page's events without that page's permission. Two routes: **A)** org connects its page once (one click, then automatic; needs Meta app review), **B)** third-party scraping service (e.g. Apify) reading public event pages: no org action needed, but against Facebook's terms, can break without warning, ~€30–50/month. Plan: A where orgs agree, B as fallback, link-paste as last resort. | ⚠️ Biggest risk. Verify both in phase 0. |
 | **Other regional calendars** | e.g. municipal and tourism calendars (saaremaa.ee, hiiumaa.ee, Läänemaa, puhkaeestis.ee) | ❓ Investigate. Useful to fill gaps, needs dedupe. |
+
+**Place and profile info, also automatic:**
+- Opening hours, phone, address: **Google Places API** (orgs give their Google Maps link once; refreshed daily). Usage of ~50 places fits in the free monthly quota. Google's terms require attribution and restrict showing its data alongside a non-Google map, so this needs checking; fallback is OpenStreetMap `opening_hours`.
+- Description, logo, social links: read from the org's website meta tags at setup, editable afterwards.
+- Non-visitable practitioners (e.g. a designer): pin shows an area, card shows description, website and social links, no opening hours.
 
 **Pipeline per imported event:** fetch → map to our model → match the place (by name or address, otherwise geocode via Maa-amet In-ADS address service) → **dedupe** (same event from Fienta and Facebook: match on time, place and similar title) → suggest tags → translate → publish automatically (trusted sources) or send to the moderation queue. Manual edits are never overwritten by the next import.
 
@@ -151,21 +156,37 @@ Each source page in the editor shows last sync time, number of events found and 
 - Monitoring, backups, error alerts for broken sources.
 - Ideas: favourites, weekly newsletter or digest, more languages (fi, lv, de, ru), routes/tours, embeddable widget for organisations' own websites.
 
+**Timeline:** prototype for organisation meetings in the coming weeks; functional pilot by **late spring 2027**.
+
 **Total to pilot: roughly 3–4 months** for one developer working with an AI assistant, depending on the answers below and on Facebook review.
 
 ---
 
-## 8. Running costs (estimate)
+## 8. Costs
 
+Expected traffic (~100 concurrent, a few thousand visitors per day in July) is small: one modest server is plenty.
+
+**Building**
+| Option | Estimate |
+|---|---|
+| Built by you with Claude | Claude subscription (~$100–200/month on a Max plan) for ~5–6 months + your time. Realistic if you can spend steady time on it; someone still needs to own updates and security afterwards. |
+| Freelancer / agency in Estonia | Roughly 400–600 hours, so about **€20–45k** depending on rates and scope. |
+| Mixed | You build with Claude, a developer reviews security and deployment for a few days (~€2–5k). |
+
+**Running (monthly)**
 | Item | Monthly |
 |---|---|
-| Server (Hetzner VM) + backups | €10–30 |
-| Object storage | €0–5 |
-| Map tiles (self-hosted PMTiles) | €0 |
-| Translation / LLM (a few thousand events per month, cached) | ~€5–20 |
-| Domain, email for login links | ~€2–5 |
+| Server (Hetzner VM, EU) + backups | €10–20 |
+| Object storage for images | €0–5 |
+| Map tiles (self-hosted) | €0 |
+| Translation (DeepL API free tier covers this volume) | €0–10 |
+| Google Places (within free quota) | €0 |
+| Facebook scraping service (if route B) | €30–50 |
+| Domain, login emails, uptime monitoring | ~€2–5 |
+| **Total** | **~€15–90/month** (≈ €1–2 per organisation) |
+| Maintenance time (fixing broken sources, updates) | a few hours/month, the real ongoing cost |
 
----
+Not included: kiosk hardware (3 × touch monitor + mini-PC), print materials.
 
 ## 9. Open questions
 
@@ -179,3 +200,16 @@ Each source page in the editor shows last sync time, number of events found and 
 8. **Funding and timeline**: is there a fixed launch date (e.g. a summer season or a project deadline)? Who maintains and pays for hosting afterwards?
 9. **Who builds it**: are you developing it yourself with Claude, or will a developer or agency take it over? This affects how simple the stack should be.
 10. **Existing data**: is there a spreadsheet of organisations and places to import?
+
+## 10. Decisions so far (Dec 2026)
+
+- 30–50 organisations; assume 1–2 events each per month for now.
+- Practitioners get logins and pins; non-visitable ones show an area, not an address.
+- Imported events go live automatically; admin or the org can hide them.
+- Facebook events matter a lot (common in Estonia); aim for no-effort import (section 4).
+- Languages: Estonian (default) and English.
+- Working name: **"Lääne-Eesti ja saarte kultuurikaart"**. Prototype uses real organisations and publicly available photos (credit sources; ask permission before public launch).
+- 3 kiosk stations: 27" or 32" Full HD touch monitor, Windows mini-PC, Chrome/Edge kiosk mode, reliable internet.
+- Viscosa funds development; participating organisations share running costs. Launch late spring 2027. Printed flyers and a physical map alongside.
+- Builder not decided yet.
+- Organisation list being mapped with Saaremaa and Läänemaa arenduskeskus; umbrella organisations e.g. HiKU (Hiiumaa kunstnike ühendus), Hiiumaa käsitöölaste selts.
