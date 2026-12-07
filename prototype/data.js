@@ -4,14 +4,14 @@ window.KK = (() => {
   const CREDITS = {"viscosa":["Olari Pilnik","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:K%C3%B5rgessaare-sadam-2-OlariPilnik.jpg"],"pikkmaja":["Olari Pilnik","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Pikk-Maja-1-OlariPilnik.jpg"],"galerii":["Mmh","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kardla_valjak.jpg"],"kasitoo":["Olari Pilnik","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Pikk-Maja-3-OlariPilnik.jpg"],"tobias":["Mari-Liis Posti","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Rudolf_Tobiase_majamuuseum.jpg"],"kassari":["Kristo Oks","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kassari_m%C3%B5isa_valitsejahoone.jpg"],"heltermaa":["Wilson44691","CC0","https://commons.wikimedia.org/wiki/File:HeltermaaHiiumaa071612.jpg"],"hiku":["Kärt Urman","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:K%C3%A4rdla_avalik_rand.jpg"],"hkk":["Taurus404","CC0","https://commons.wikimedia.org/wiki/File:Haapsalu_Kultuurikeskus.jpg"],"hlinnus":["Neeme Sihv","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Haapsalu_Piiskopilinnus_s%C3%BCgisv%C3%A4rvides.JPG"],"ilon":["Ave Maria Mõistlik","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Ilon%27s_Wonderland.IMG_1065.JPG"],"rannarootsi":["Ave Maria Mõistlik","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Rannarootsi.IMG_0971.JPG"],"raudtee":["Anvelt","CC BY-SA 3.0 ee","https://commons.wikimedia.org/wiki/File:Haapsalu_raudteejaam_2010.jpg"],"okas":["Aleksander Kaasik","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Haeska_paadisadam.jpg"],"lihula":["Athanasius Soter","CC BY-SA 3.0 ee","https://commons.wikimedia.org/wiki/File:Lihula_linnus_1.jpg"],"kkk":["Jaan Künnap","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%C2%ABGrav%C3%BC%C3%BCrid_valgusega%C2%BB_Kuressaare_kultuurikeskuses_2018_(3).jpg"],"klinnus":["Williamson.est","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kuressaare_Castle_Night.jpg"],"raekoda":["Ymblanter","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kuressaare_Town_Hall.jpg"],"aavik":["Ave Maria Mõistlik","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:Aavikute_majamuuseum.jpg"],"muhu":["Liilia Moroz","Public domain","https://commons.wikimedia.org/wiki/File:Muhu_muuseum_1.jpg"],"kaali":["WikedKentaur","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kaali_kraater,_2010.jpg"],"orissaare":["Ivo Kruusamägi","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Orissaare_kultuurimaja.JPG"],"ooper":["Ave Maria Mõistlik","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kuressaare_ooperimaja.IMG_5343.JPG"],"kopu":["Abrget47j","CC BY-SA 3.0 ee","https://commons.wikimedia.org/wiki/File:K%C3%B5pu_tuletorn_Hiiumaal.jpg"],"koguva":["Madis Veskimeister","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Koguva_k%C3%BClat%C3%A4nav.jpg"],"hof":["Freudianflip","CC BY 4.0","https://commons.wikimedia.org/wiki/File:17._H%C3%95FFi_avamine.jpg"]};
 
   const TAGS = {
-    muusika:  {et:'Muusika', en:'Music', c:'#d8432c'},
-    teater:   {et:'Teater', en:'Theatre', c:'#7b4ccc'},
-    kunst:    {et:'Kunst ja näitused', en:'Art & exhibitions', c:'#1f6fd1'},
-    kasitoo:  {et:'Käsitöö ja disain', en:'Crafts & design', c:'#b97c00'},
-    parand:   {et:'Muuseumid ja pärand', en:'Museums & heritage', c:'#2f7d5a'},
-    film:     {et:'Film', en:'Film', c:'#c2366f'},
-    pere:     {et:'Perele', en:'Family', c:'#0a8f9c'},
-    tootuba:  {et:'Töötoad', en:'Workshops', c:'#5d6b2f'},
+    muusika:  {et:'Muusika', en:'Music', c:'#FF4600', s:'eight'},
+    teater:   {et:'Teater', en:'Theatre', c:'#0B0B0B', s:'bowtie'},
+    kunst:    {et:'Kunst ja näitused', en:'Art & exhibitions', c:'#FFAC00', s:'octagon'},
+    kasitoo:  {et:'Käsitöö ja disain', en:'Crafts & design', c:'#FF4600', s:'cross'},
+    parand:   {et:'Muuseumid ja pärand', en:'Museums & heritage', c:'#0B0B0B', s:'shield'},
+    film:     {et:'Film', en:'Film', c:'#0B0B0B', s:'square'},
+    pere:     {et:'Perele', en:'Family', c:'#FFAC00', s:'squircle'},
+    tootuba:  {et:'Töötoad', en:'Workshops', c:'#FF4600', s:'star'},
   };
   const COUNTIES = {hiiu:{et:'Hiiumaa',en:'Hiiumaa'}, saare:{et:'Saaremaa',en:'Saaremaa'}, laane:{et:'Läänemaa',en:'Läänemaa'}};
   const KIND = {

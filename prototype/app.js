@@ -3,6 +3,20 @@ const {CREDITS, TAGS, COUNTIES, KIND, PLACES, EVENTS, SRC} = window.KK;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId = Object.fromEntries(PLACES.map(p => [p.id, p]));
+/* Viscosa CVI graphic elements, drawn on a 100×100 grid */
+const SHAPES = {
+  hourglass:'M0 0H100L50 50L100 100H0L50 50Z', octagon:'M30 0H70L100 30V70L70 100H30L0 70V30Z',
+  bowtie:'M0 0C25 0 45 15 46 34H54C55 15 75 0 100 0V100C75 100 55 85 54 66H46C45 85 25 100 0 100Z',
+  squircle:'M50 0C85 0 100 20 100 50S85 100 50 100 0 80 0 50 15 0 50 0Z', shield:'M0 0H100V55L50 100L0 55Z', square:'M0 0H100V100H0Z',
+  cross:'M25 0L50 25L75 0L100 25L75 50L100 75L75 100L50 75L25 100L0 75L25 50L0 25Z', triangle:'M100 0V100H0Z',
+  star:'M25 0H75C75 14 86 25 100 25V75C86 75 75 86 75 100H25C25 86 14 75 0 75V25C14 25 25 14 25 0Z',
+  eight:'M27 0C39 0 45 12 46 30H54C55 12 61 0 73 0C89 0 100 22 100 50S89 100 73 100C61 100 55 88 54 70H46C45 88 39 100 27 100C11 100 0 78 0 50S11 0 27 0Z',
+  bee:'M0 0H62C86 0 100 6 100 16S86 30 62 33C86 36 100 40 100 50S86 64 62 67C86 70 100 74 100 84S86 100 62 100H0Z',
+};
+const shp = (name, fill, cls = 'sh', stroke = '') => `<svg class="${cls}" viewBox="-4 -4 108 108" aria-hidden="true"><path d="${SHAPES[name]}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"` : ''}/></svg>`;
+const tagIcon = k => shp(TAGS[k].s, TAGS[k].c);
+const divider = () => `<div class="divider" aria-hidden="true">${['octagon','hourglass','bowtie','squircle','shield','cross','triangle'].map((s,i)=>shp(s, ['#FFAC00','#FF4600','#0B0B0B'][i%3])).join('')}</div>`;
+const LOGO = `<span class="logo" aria-hidden="true">${shp('octagon','#FFAC00')}${shp('hourglass','#FF4600')}${shp('bowtie','currentColor')}</span>`;
 
 const T = {
   et:{brand1:'Lääne-Eesti ja saarte',brand2:'kultuurikaart',search:'Otsi sündmusi, kohti, tegijaid…',near:'Minu lähedal',events:'Sündmused',places:'Kohad',vmap:'Kaart',vlist:'Nimekiri',vgrid:'Ruudustik',
@@ -11,7 +25,7 @@ const T = {
     open:'Avatud täna',closed:'Täna suletud',hours:'Lahtiolekuajad',hoursSrc:'Allikas: Google Maps · uuendatud täna',upcoming:'Tulevad sündmused',noUpcoming:'Lähiajal sündmusi pole.',
     tickets:'Piletid',register:'Info',cal:'Lisa kalendrisse',dir:'Juhised',share:'Jaga',web:'Koduleht',imported:'Automaatselt imporditud',ago:h=>`${h} h tagasi`,updated:'uuendatud',
     area:'Ala, mitte täpne aadress: ateljeed ei ole avalikud külastuskohad.',empty:'Nende filtritega midagi ei leitud.',reset:'Tühjenda filtrid',
-    pick:'Asukoht pole saadaval',pickTxt:'Brauser ei andnud asukohta (prototüübis tavaline). Vali näidiseks, kus sa oled:',youHere:'Sina oled siin',station:'Siin oled sina',
+    pick:'Asukoht pole saadaval',pickTxt:'Brauser ei andnud asukohta (prototüübis tavaline). Vali näidiseks, kus sa oled:',youHere:'Sina oled siin',here:'Siin',station:'Siin oled sina',
     toastTicket:'Prototüübis: viib otse piletimüüki (Fienta, Piletilevi vms).',toastCal:'Prototüübis: laadib alla .ics faili.',toastShare:'Prototüübis: avab telefoni jagamise menüü.',
     qr:'Skaneeri ja vaata telefonis',tap:'Puuduta ekraani, et avastada',idleNow:n=>`Täna ${n} sündmust saartel ja Läänemaal`,mtr:'',kioskCredits:'Fotod: Wikimedia Commons',
     dVisitor:'Külastaja vaade',dKiosk:'Infopunkti (kioski) vaade',dEditor:'Organisatsiooni toimetaja vaade',creditsT:'Fotode autorid',creditsTxt:'Kõik fotod on Wikimedia Commonsist vabade litsentsidega. Lõplikus rakenduses kasutame organisatsioonide endi pilte.',close:'Sulge',
@@ -23,7 +37,7 @@ const T = {
     open:'Open today',closed:'Closed today',hours:'Opening hours',hoursSrc:'Source: Google Maps · updated today',upcoming:'Upcoming events',noUpcoming:'No upcoming events.',
     tickets:'Tickets',register:'Info',cal:'Add to calendar',dir:'Directions',share:'Share',web:'Website',imported:'Imported automatically',ago:h=>`${h} h ago`,updated:'updated',
     area:'Area, not an exact address: the studios are not public venues.',empty:'Nothing matches these filters.',reset:'Clear filters',
-    pick:'Location unavailable',pickTxt:'The browser did not share a location (normal in this prototype). Pick where you are for the demo:',youHere:'You are here',station:'You are here',
+    pick:'Location unavailable',pickTxt:'The browser did not share a location (normal in this prototype). Pick where you are for the demo:',youHere:'You are here',here:'Right here',station:'You are here',
     toastTicket:'In the real app: opens ticket sales directly (Fienta, Piletilevi etc).',toastCal:'In the real app: downloads an .ics file.',toastShare:'In the real app: opens the phone\'s share menu.',
     qr:'Scan to open on your phone',tap:'Touch the screen to explore',idleNow:n=>`${n} events today on the islands and in Läänemaa`,mtr:'Machine translated from Estonian',kioskCredits:'Photos: Wikimedia Commons',
     dVisitor:'Visitor view',dKiosk:'Info point (kiosk) view',dEditor:'Organisation editor view',creditsT:'Photo credits',creditsTxt:'All photos are from Wikimedia Commons under free licences. The real app will use the organisations\' own photos.',close:'Close',
@@ -49,11 +63,11 @@ const evEnd = e => e.d + (e.days || 0);
 const nextDay = (e, w) => Math.max(e.d, w[0]);
 const km = (a, b) => { const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lon-a.lon);
   const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
-const fmtKm = d => d < 0.1 ? (S.kiosk ? t('station') : t('youHere')) : d < 1 ? `${Math.round(d*1000)} m` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km`;
+const fmtKm = d => d < 0.1 ? t('here') : d < 1 ? `${Math.round(d*1000)} m` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km`;
 const price = p => p === 'tasuta' ? t('free') : p;
 const color = tags => TAGS[tags[0]].c;
 const imgOf = (key, cls, alt) => key ? `<img class="${cls}" src="img/${key}.webp" alt="${esc(alt)}" loading="lazy">`
-  : `<div class="${cls} ph" style="background:linear-gradient(135deg,var(--brand),var(--brand2))" role="img" aria-label="${esc(alt)}">${esc(alt.replace(/[^\p{L}\s]/gu,'').split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()).slice(0,2).join(''))}</div>`;
+  : `<div class="${cls} ph" role="img" aria-label="${esc(alt)}">${shp(Object.keys(SHAPES)[[...alt].reduce((a,c)=>a+c.charCodeAt(0),0)%11],'#0B0B0B')}</div>`;
 const todayIdx = () => (today.getDay() + 6) % 7;
 
 function matchQ(...xs) { if (!S.q) return true; const q = S.q.toLowerCase(); return xs.some(x => String(x).toLowerCase().includes(q)); }
@@ -88,11 +102,11 @@ function renderChips() {
   let h = '';
   if (S.mode === 'events') h += dates.map(d => `<button class="chip ${S.date===d?'on':''}" data-date="${d}">${t(d)}</button>`).join('') + '<span class="sep"></span>';
   h += Object.entries(COUNTIES).map(([k,v]) => `<button class="chip ${S.counties.has(k)?'on':''}" data-county="${k}">${L(v)}</button>`).join('') + '<span class="sep"></span>';
-  h += Object.entries(TAGS).map(([k,v]) => `<button class="chip ${S.tags.has(k)?'on':''}" data-tag="${k}"><i style="background:${v.c}"></i>${L(v)}</button>`).join('');
+  h += Object.entries(TAGS).map(([k,v]) => `<button class="chip ${S.tags.has(k)?'on':''}" data-tag="${k}">${tagIcon(k)}${L(v)}</button>`).join('');
   $('#chips').innerHTML = h;
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.mode === S.mode));
   document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.view === S.view));
-  $('#legend').innerHTML = Object.values(TAGS).map(v => `<span><i style="background:${v.c}"></i>${L(v)}</span>`).join('');
+  $('#legend').innerHTML = Object.keys(TAGS).map(k => `<span>${tagIcon(k)}${L(TAGS[k])}</span>`).join('');
 }
 
 /* ---------- list ---------- */
@@ -119,7 +133,7 @@ function renderList() {
       if (!S.me && e._day !== last) { h += `<div class="day">${dayLabel(e._day)}</div>`; last = e._day; }
       const meta = `<span><b>${e.days ? `${t('until')} ${dayDate(evEnd(e)).getDate()}. ${t('months')[dayDate(evEnd(e)).getMonth()]}` : e.t}</b></span><span>${esc(p.name)}</span>${e._km!=null?`<span class="dist">${fmtKm(e._km)}</span>`:''}`;
       if (S.view === 'grid') h += `<button class="card" data-ev="${e.id}"><div class="im">${imgOf(e.img||p.img,'',L(e.title))}<span class="tagd">${dayLabel(e._day).split(',')[0]}${e.days?'':' · '+e.t}</span></div><div class="cb"><div class="rt">${esc(L(e.title))}</div><div class="rm">${meta}</div></div></button>`;
-      else h += `<button class="row ${S.sel?.id===e.id?'sel':''}" data-ev="${e.id}">${dateBlock(e._day)}${imgOf(e.img||p.img,'th',L(e.title))}<div><div class="rt">${esc(L(e.title))}</div><div class="rm">${meta}<span class="dots">${e.tags.map(x=>`<i style="background:${TAGS[x].c}" title="${L(TAGS[x])}"></i>`).join('')}</span></div></div></button>`;
+      else h += `<button class="row ${S.sel?.id===e.id?'sel':''}" data-ev="${e.id}">${dateBlock(e._day)}${imgOf(e.img||p.img,'th',L(e.title))}<div><div class="rt">${esc(L(e.title))}</div><div class="rm">${meta}<span class="dots">${e.tags.map(x=>tagIcon(x)).join('')}</span></div></div></button>`;
     }
   } else {
     const r = filteredPlaces();
@@ -147,12 +161,11 @@ function initMap() {
   map.on('load', async () => {
     const res = await fetch('geo/counties.json'); const gj = await res.json();
     map.addSource('c', {type:'geojson', data:gj});
-    map.addLayer({id:'shallow', type:'line', source:'c', paint:{'line-color': '#ffffff', 'line-width':7, 'line-blur':6, 'line-opacity':.35}});
-    map.addLayer({id:'land', type:'fill', source:'c', paint:{'fill-color':['case',['get','focus'], cssVar('--land'), cssVar('--land2')]}});
-    map.addLayer({id:'coast', type:'line', source:'c', paint:{'line-color': '#7fa5b0', 'line-width':.8}});
+        map.addLayer({id:'land', type:'fill', source:'c', paint:{'fill-color':['case',['get','focus'], cssVar('--land'), cssVar('--land2')]}});
+    map.addLayer({id:'coast', type:'line', source:'c', paint:{'line-color': cssVar('--ink'), 'line-width':.7, 'line-opacity':.55}});
     map.addSource('areas', {type:'geojson', data:areaGeo()});
-    map.addLayer({id:'area', type:'fill', source:'areas', paint:{'fill-color':'#1f6fd1','fill-opacity':.08}});
-    map.addLayer({id:'areal', type:'line', source:'areas', paint:{'line-color':'#1f6fd1','line-width':1.5,'line-dasharray':[2,2]}});
+    map.addLayer({id:'area', type:'fill', source:'areas', paint:{'fill-color':'#FFAC00','fill-opacity':.18}});
+    map.addLayer({id:'areal', type:'line', source:'areas', paint:{'line-color':'#0B0B0B','line-width':1.5,'line-dasharray':[2,2]}});
     for (const [n,la,lo,big] of TOWNS) { const el = document.createElement('div'); el.className = 'town' + (big?' big':''); el.textContent = n;
       new maplibregl.Marker({element:el, anchor:'top', offset:[0,8]}).setLngLat([lo,la]).addTo(map); }
     [['Väinameri',58.75,23.35],['Läänemeri',58.45,21.85]].forEach(([n,la,lo]) => { const el=document.createElement('div'); el.className='seaname'; el.textContent=n;
@@ -180,7 +193,8 @@ function renderPins() {
     const on = S.sel && (S.sel.id === it.p.id || EVENTS.find(e=>e.id===S.sel.id)?.place === it.p.id);
     el.className = 'mk' + (on ? ' sel' : '');
     el.setAttribute('aria-label', it.p.name); el.title = it.p.name;
-    el.innerHTML = `<span class="pin${it.p.area ? ' area' : ''}" style="background:${it.p.area ? '#fff' : it.c};${it.p.area ? 'border-color:'+it.c : ''}">${it.n > 1 ? `<b>${it.n}</b>` : ''}</span>`;
+    const tg = S.mode === 'events' ? it.evs[0].tags[0] : it.p.tags[0];
+    el.innerHTML = `<span class="pin${it.p.area ? ' area' : ''}">${shp(TAGS[tg].s, it.p.area ? '#FFAC00' : TAGS[tg].c, 'psh', '#ffffff')}${it.n > 1 ? `<b>${it.n}</b>` : ''}</span>`;
     el.addEventListener('click', ev => { ev.stopPropagation(); if (S.mode === 'events' && it.n === 1) openEvent(it.evs[0].id); else openPlace(it.p.id); });
     markers.push(new maplibregl.Marker({element:el}).setLngLat([it.p.lon, it.p.lat]).addTo(map));
   }
@@ -213,7 +227,7 @@ function openEvent(id) {
   const when = e.days ? `${dayLabel(e.d)} – ${dayLabel(evEnd(e))}` : `${dayLabel(d)}, ${e.t}`;
   const dist = S.me ? ` · <span class="dist">${fmtKm(km(S.me, p))}</span>` : '';
   show(`<div class="dimg">${imgOf(key,'',L(e.title))}${credit(key)}</div><div class="db">
-    <div class="kicker">${e.tags.map(x=>`<span class="dots"><i style="background:${TAGS[x].c}"></i></span>${L(TAGS[x])}`).join(' · ')}</div>
+    <div class="kicker">${e.tags.map(x=>`<span class="ktag">${tagIcon(x)}${L(TAGS[x])}</span>`).join('')}</div>
     <h2>${esc(L(e.title))}</h2>
     ${S.lang==='en'?`<span class="mt">${t('mtr')}</span>`:''}
     <div class="facts"><div>${ico.time}<span>${when}</span></div>
@@ -224,7 +238,7 @@ function openEvent(id) {
       <button class="btn" data-toast="toastCal">${t('cal')}</button>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">${t('dir')}</a>
       <button class="btn" data-toast="toastShare">${t('share')}</button></div>`}
-    ${srcLine(e.src, e.synced)}</div>`);
+    ${divider()}${srcLine(e.src, e.synced)}</div>`);
   if (map && S.view === 'map') map.easeTo({center:[p.lon, p.lat], zoom:Math.max(map.getZoom(), 9), offset:[innerWidth > 800 ? -200 : 0, 0]});
 }
 function openPlace(id) {
@@ -240,7 +254,7 @@ function openPlace(id) {
     <div class="facts"><div>${ico.pin}<span>${esc(p.addr)}${S.me?` · <span class="dist">${fmtKm(km(S.me,p))}</span>`:''}${p.area?`<br><small>${t('area')}</small>`:''}</span></div>
       ${p.web?`<div>${ico.web}<span><a href="https://${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web)}</a></span></div>`:''}</div>
     ${S.kiosk ? qrBlock('p/' + p.id) : (!p.area ? `<div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}" target="_blank" rel="noopener">${t('dir')}</a><button class="btn" data-toast="toastShare">${t('share')}</button></div>` : '')}
-    ${hours}
+    ${divider()}${hours}
     <div class="sub">${t('upcoming')}</div>
     ${evs.length ? evs.map(e => `<button class="row" data-ev="${e.id}">${dateBlock(nextDay(e,[0,60]))}${imgOf(e.img||p.img,'th',L(e.title))}<div><div class="rt">${esc(L(e.title))}</div><div class="rm"><b>${e.days?t('until')+' '+dayDate(evEnd(e)).getDate()+'. '+t('months')[dayDate(evEnd(e)).getMonth()]:e.t}</b>${e.price?`<span>${esc(price(e.price))}</span>`:''}</div></div></button>`).join('') : `<p class="rm">${t('noUpcoming')}</p>`}
   </div>`);
@@ -316,7 +330,7 @@ function idle() {
   const keys = ['viscosa','klinnus','hlinnus','pikkmaja','muhu','kkk','kopu'];
   const n = EVENTS.filter(e => e.d <= 0 && evEnd(e) >= 0).length;
   const el = $('#idle'); el.hidden = false;
-  el.innerHTML = `<div class="slides">${keys.map((k,i)=>`<img src="img/${k}.webp" alt="" class="${i?'':'on'}">`).join('')}<div class="cap"><h1>${t('brand1')}<br>${t('brand2')}</h1><div class="now">${t('idleNow')(n)}</div></div></div>
+  el.innerHTML = `<div class="slides">${keys.map((k,i)=>`<img src="img/${k}.webp" alt="" class="${i?'':'on'}">`).join('')}<div class="cap"><div class="ilogo">${LOGO}</div><h1>${t('brand1')}<br>${t('brand2')}</h1><div class="now">${t('idleNow')(n)}</div></div></div>
     <div class="tap"><span>${t('tap')}</span><span class="lang"><button data-lang="et">ET</button><button data-lang="en">EN</button></span></div>`;
   let i = 0; clearInterval(slideT); slideT = setInterval(() => { const im = el.querySelectorAll('img'); im[i].classList.remove('on'); i = (i+1) % im.length; im[i].classList.add('on'); }, 5000);
 }
@@ -357,7 +371,7 @@ const ET = {
 function renderEditor() {
   const e = ET[S.lang], p = byId[ORG];
   const evs = EVENTS.filter(x => x.place === ORG);
-  $('#editor').innerHTML = `<div class="ed-top"><svg class="mark" viewBox="0 0 40 40" style="width:32px;height:32px;stroke:none"><circle cx="20" cy="20" r="19" fill="#ffffff22"/><circle cx="29" cy="12" r="2.6" fill="#ff6a4d"/></svg><div><h1>Viscosa Kultuuritehas</h1><div class="role">${e.role}</div></div>
+  $('#editor').innerHTML = `<div class="ed-top">${LOGO}<div><h1>Viscosa Kultuuritehas</h1><div class="role">${e.role}</div></div>
     <div class="lang"><button data-lang="et" class="${S.lang==='et'?'on':''}">ET</button><button data-lang="en" class="${S.lang==='en'?'on':''}">EN</button></div><a class="btn" href="#">${e.back}</a></div>
   <div class="ed">
     <section class="ed-card"><h2>${e.srcT}</h2><p>${e.srcP}</p>
@@ -398,6 +412,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
+$('#logo').outerHTML = LOGO;
 applyLang(); renderChips(); renderList();
 if (window.maplibregl) initMap(); else $('#map').innerHTML = '<p class="empty">Map library failed to load.</p>';
 route();
