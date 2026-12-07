@@ -26,11 +26,11 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 
 .top{display:flex;align-items:center;gap:14px;padding:12px max(2vw,14px);background:var(--bg);border-bottom:2px solid var(--ink)}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;flex:none}
-.logo{display:inline-flex;gap:3px;align-items:center;color:var(--ink)}
+.logo{display:inline-flex;gap:3px;align-items:center;color:var(--ink);flex:none}
 .logo .sh{width:20px;height:20px}
 .bname{display:flex;flex-direction:column;line-height:.92}
 .bname b{font-stretch:75%;font-weight:700;font-size:14px;text-transform:uppercase}
-.bname span{font-stretch:75%;font-weight:800;font-size:27px;letter-spacing:-.01em}
+.bname span{font-stretch:75%;font-weight:800;font-size:24px;letter-spacing:-.01em;max-width:420px}
 .search{flex:1;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:2px solid var(--ink);border-radius:999px;padding:0 16px;height:44px}
 .search svg{width:18px;height:18px;flex:none}
 .search input{flex:1;background:none;border:0;outline:0;font-size:16px}
@@ -161,8 +161,8 @@ main.v-grid .day{grid-column:1/-1;margin:8px 0 -6px}
 @media(max-width:800px){
   .top{flex-wrap:wrap;gap:10px}
   .search{order:5;flex-basis:100%;max-width:none}
-  .near span{display:none}.near{padding:0 11px;margin-left:auto}
-  .bname span{font-size:24px}.logo .sh{width:16px;height:16px}
+  .near span{display:none}.near{padding:0 11px}
+  .brand{flex:1 1 0;gap:8px}.bname span{font-size:18px;line-height:1}.bname b{font-size:12px}.logo{gap:2px}.logo .sh{width:12px;height:12px}
   .bar .count{display:none}
   .seg button{padding:5px 13px;font-size:16px}
   .sep{margin:4px 10px}
@@ -203,7 +203,7 @@ body.kiosk .close{width:68px;height:68px;font-size:32px}
 .idle .slides img.on{opacity:1}
 .idle .cap{grid-column:1;align-self:end;padding:0 4vw 7vh 5vw}
 .ilogo .logo{color:var(--k)}.ilogo .sh{width:56px;height:56px}
-.idle h1{font-stretch:75%;font-weight:800;font-size:clamp(64px,7.2vw,140px);line-height:.88;margin:28px 0 22px;letter-spacing:-.02em;text-wrap:balance}
+.idle h1{font-stretch:75%;font-weight:800;font-size:clamp(56px,5.4vw,104px);line-height:.9;margin:28px 0 22px;letter-spacing:-.02em;text-wrap:balance}
 .idle .now{font-stretch:75%;font-weight:700;font-size:34px;text-transform:uppercase}
 .idle .tap{padding:26px 5vw;background:var(--k);color:var(--g);font-stretch:75%;font-weight:800;font-size:44px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .idle .tap .lang{border-color:var(--g)}.idle .tap .lang button{color:var(--g)}.idle .tap .lang button.on{color:var(--k)}

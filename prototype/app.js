@@ -19,7 +19,7 @@ const divider = () => `<div class="divider" aria-hidden="true">${['octagon','hou
 const LOGO = `<span class="logo" aria-hidden="true">${shp('octagon','#FFAC00')}${shp('hourglass','#FF4600')}${shp('bowtie','currentColor')}</span>`;
 
 const T = {
-  et:{brand1:'Lääne-Eesti ja saarte',brand2:'kultuurikaart',search:'Otsi sündmusi, kohti, tegijaid…',near:'Minu lähedal',events:'Sündmused',places:'Kohad',vmap:'Kaart',vlist:'Nimekiri',vgrid:'Ruudustik',
+  et:{brand1:'Lääne-Eesti & saarte',brand2:'kultuuri- ja loomemajanduse kaart',search:'Otsi sündmusi, kohti, tegijaid…',near:'Minu lähedal',events:'Sündmused',places:'Kohad',vmap:'Kaart',vlist:'Nimekiri',vgrid:'Ruudustik',
     all:'Kõik kuupäevad',today:'Täna',tomorrow:'Homme',weekend:'Nädalavahetus',week:'7 päeva',nEvents:n=>`${n} sündmus${n===1?'':'t'}`,nPlaces:n=>`${n} koht${n===1?'':'a'}`,
     sample:'Prototüüp. Organisatsioonid ja kohad on päris, sündmused ja lahtiolekuajad on näidised.',credits:'Fotode autorid',free:'Tasuta',until:'kuni',
     open:'Avatud täna',closed:'Täna suletud',hours:'Lahtiolekuajad',hoursSrc:'Allikas: Google Maps · uuendatud täna',upcoming:'Tulevad sündmused',noUpcoming:'Lähiajal sündmusi pole.',
@@ -31,7 +31,7 @@ const T = {
     dVisitor:'Külastaja vaade',dKiosk:'Infopunkti (kioski) vaade',dEditor:'Organisatsiooni toimetaja vaade',creditsT:'Fotode autorid',creditsTxt:'Kõik fotod on Wikimedia Commonsist vabade litsentsidega. Lõplikus rakenduses kasutame organisatsioonide endi pilte.',close:'Sulge',
     weekdays:['P','E','T','K','N','R','L'],wdLong:['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'],months:['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'],
     hDays:['E','T','K','N','R','L','P'],eventsHere:n=>`${n} sündmust`,expand:'Nimekiri'},
-  en:{brand1:'Western Estonia & Islands',brand2:'Culture Map',search:'Search events, places, makers…',near:'Near me',events:'Events',places:'Places',vmap:'Map',vlist:'List',vgrid:'Grid',
+  en:{brand1:'Western Estonia & Islands',brand2:'Culture and Creative Industries Map',search:'Search events, places, makers…',near:'Near me',events:'Events',places:'Places',vmap:'Map',vlist:'List',vgrid:'Grid',
     all:'All dates',today:'Today',tomorrow:'Tomorrow',weekend:'Weekend',week:'7 days',nEvents:n=>`${n} event${n===1?'':'s'}`,nPlaces:n=>`${n} place${n===1?'':'s'}`,
     sample:'Prototype. Organisations and places are real; events and opening hours are samples.',credits:'Photo credits',free:'Free',until:'until',
     open:'Open today',closed:'Closed today',hours:'Opening hours',hoursSrc:'Source: Google Maps · updated today',upcoming:'Upcoming events',noUpcoming:'No upcoming events.',

@@ -208,7 +208,7 @@ Not included: kiosk hardware (3 × touch monitor + mini-PC), print materials.
 - Imported events go live automatically; admin or the org can hide them.
 - Facebook events matter a lot (common in Estonia); aim for no-effort import (section 4).
 - Languages: Estonian (default) and English.
-- Working name: **"Lääne-Eesti ja saarte kultuurikaart"**. Prototype uses real organisations and publicly available photos (credit sources; ask permission before public launch).
+- Working name: **"Lääne-Eesti & saarte kultuuri- ja loomemajanduse kaart"**. Prototype uses real organisations and publicly available photos (credit sources; ask permission before public launch).
 - 3 kiosk stations: 27" or 32" Full HD touch monitor, Windows mini-PC, Chrome/Edge kiosk mode, reliable internet.
 - Viscosa funds development; participating organisations share running costs. Launch late spring 2027. Printed flyers and a physical map alongside.
 - Builder not decided yet.
